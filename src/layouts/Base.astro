@@ -1,0 +1,56 @@
+---
+import chu from "../fonts/chu-400-latin.woff2?url";
+import chuVi from "../fonts/chu-400-vietnamese.woff2?url";
+import to from "../fonts/to-latin.woff2?url";
+import toVi from "../fonts/to-vietnamese.woff2?url";
+import ChuyenDong from "../components/ChuyenDong.astro";
+import Ten from "../components/Ten.astro";
+import { TIEM } from "../tiem.mjs";
+import { so } from "../tin-nhan.mjs";
+import { DEFS } from "../ve/hinh.mjs";
+import "../styles.css";
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#23262b" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="vi_VN" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:image" content={new URL("/chia-se.jpg", Astro.site)} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline src="/chuyen-dong.js"></script>
+    {[to, toVi, chu, chuVi].map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
+    <link rel="stylesheet" href="/ban-ve.css" />
+  </head>
+  <body>
+    <aside class="mau" aria-label="Về bản mẫu này">
+      <p>Bản mẫu do <a href="https://nguyenphattai.id.vn/">Nguyễn Phát Tài</a> làm, không nhận may thật.</p>
+      <ChuyenDong />
+    </aside>
+    <svg class="kho-hinh" width="0" height="0" aria-hidden="true" focusable="false"><defs set:html={DEFS} /></svg>
+    <slot />
+    <footer class="chan nen-than" data-khau="chan">
+      <div class="hop">
+        <Ten class="ten-chan" />
+        <p class="chan-dia">{TIEM.dia_chi}<br />{TIEM.gio}<br />Gọi <a href={`tel:${TIEM.sdt}`}>{so(TIEM.sdt)}</a></p>
+        <p class="chan-gia">Đường Kim là nhà may giả định. Tên tiệm, địa chỉ, giá, số điện thoại và ngày làm đều là dữ liệu mẫu. Tin nhắn hẹn không gửi đi đâu.</p>
+        <p><a href="https://nguyenphattai.id.vn/dich-vu/">Làm trang như thế này</a></p>
+      </div>
+    </footer>
+  </body>
+</html>

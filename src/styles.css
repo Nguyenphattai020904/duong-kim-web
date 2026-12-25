@@ -1,0 +1,443 @@
+/* Nhà may Đường Kim. Nỉ xám, lụa đỏ rượu, nỉ than sọc phấn, giấy rập trắng, thước dây vàng, chỉ đỏ. */
+@font-face { font-family: "Tieu De"; src: url("./fonts/to-latin.woff2") format("woff2"); font-weight: 600; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122; }
+@font-face { font-family: "Tieu De"; src: url("./fonts/to-vietnamese.woff2") format("woff2"); font-weight: 600; font-display: swap; unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "Chu"; src: url("./fonts/chu-400-latin.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122; }
+@font-face { font-family: "Chu"; src: url("./fonts/chu-400-vietnamese.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "Chu"; src: url("./fonts/chu-700-latin.woff2") format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122; }
+@font-face { font-family: "Chu"; src: url("./fonts/chu-700-vietnamese.woff2") format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+
+:root {
+  --than: #23262b; --lua: #86142c; --ni: #d3d8dc; --giay: #fbfcfc; --muc: #1d2024; --mo: #474f57; --vang: #f6cf3c; --do: #c8102e;
+  --to: "Tieu De", "Noto Serif", Georgia, serif;
+  --le: clamp(16px, 5.4vw, 64px);
+  --khe: clamp(64px, 9vw, 128px);
+}
+*, ::before, ::after { box-sizing: border-box; margin: 0; font-variant-numeric: lining-nums !important; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html[data-motion="off"] { scroll-behavior: auto; }
+body { position: relative; font: 400 19px/1.5 "Chu", "Segoe UI", sans-serif; color: var(--muc); background: var(--than); overflow-wrap: break-word; }
+h1, h2, h3, h4 { font-family: var(--to); font-weight: 600; line-height: 1.16; text-wrap: balance; }
+/* Nét ngang của chữ đ trong phông này mảnh như sợi tóc, tô dày thêm cho khỏi đọc nhầm "đo" ra "do" */
+h1, h2, .chang h3, .to-tin h3, .cac-cho h3, .doi button { -webkit-text-stroke: .012em currentColor; }
+h2 { font-size: clamp(32px, 4.4vw, 60px); line-height: 1.12; letter-spacing: -.01em; }
+p { text-wrap: pretty; }
+a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1px; }
+button, input, textarea { font: inherit; color: inherit; }
+fieldset { border: 0; padding: 0; min-width: 0; }
+ol { list-style: none; padding: 0; }
+.kho-hinh { position: absolute; }
+:focus-visible { outline: 3px solid var(--muc); outline-offset: 3px; }
+.nen-lua :focus-visible, .nen-than :focus-visible, .mau :focus-visible { outline-color: var(--vang); }
+html:not(.js) .co-js, html.js .khong-js { display: none !important; }
+
+/* ---------- Bốn thứ vải nền ---------- */
+.nen-ni, .nen-lua, .nen-than { position: relative; background-color: var(--nen); }
+.nen-ni { --nen: var(--ni); --chi: #c8102e; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='6'%3E%3Cpath d='M0 6L6 0L12 6M0 0L-6 6M12 0L18 6' fill='none' stroke='%23fff' stroke-opacity='.3' stroke-width='1.1'/%3E%3C/svg%3E"); }
+.nen-lua { --nen: var(--lua); --chi: #ff6b7c; color: #fff; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='168' height='168' fill='none' stroke='%23fff' stroke-opacity='.085' stroke-width='1.6' stroke-linecap='round'%3E%3Cg id='a'%3E%3Ccircle cx='42' cy='42' r='27'/%3E%3Ccircle cx='42' cy='42' r='22'/%3E%3Cpath d='M42 25v34M25 42h34M33 25v12h-8M51 25v12h8M33 59v-12h-8M51 59v-12h8M37 37h10v10h-10z'/%3E%3C/g%3E%3Cg transform='translate(84 84)'%3E%3Ccircle cx='42' cy='42' r='27'/%3E%3Ccircle cx='42' cy='42' r='22'/%3E%3Cpath d='M42 25v34M25 42h34M33 25v12h-8M51 25v12h8M33 59v-12h-8M51 59v-12h8M37 37h10v10h-10z'/%3E%3C/g%3E%3Cpath d='M104 50c-7 0-9-10-1-12 1-9 15-10 17-2 8-4 14 6 8 12M112 38c-3 4 2 8 5 4M98 50h38M106 56h22M20 134c-7 0-9-10-1-12 1-9 15-10 17-2 8-4 14 6 8 12M28 122c-3 4 2 8 5 4M14 134h38M22 140h22'/%3E%3C/svg%3E"); }
+.nen-than { --nen: var(--than); --chi: #ff5468; color: #fff; }
+.soc-phan { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='14'%3E%3Cpath d='M23 0v11' stroke='%23fff' stroke-opacity='.2' stroke-width='1.4'/%3E%3C/svg%3E"); background-position: 50% 0; }
+/* Mép trên của mỗi khúc vải cắt kéo răng cưa, đè lên khúc trước */
+[data-khau]:not([data-khau="dau"])::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 11px; background: conic-gradient(from 135deg at 50% 0, var(--nen) 90deg, #0000 0) 50% 0 / 22px 11px repeat-x; }
+.hop { width: min(1340px, 100% - 2 * var(--le)); margin-inline: auto; }
+.mo { max-width: 780px; margin: 0 auto clamp(32px, 4vw, 56px); text-align: center; }
+.mo p { margin: 18px auto 0; max-width: 60ch; font-size: 20px; text-wrap: balance; }
+section { padding-block: var(--khe); }
+
+/* ---------- Thanh bản mẫu ---------- */
+.mau { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 2px 24px; padding: 7px clamp(14px, 3vw, 32px); background: var(--than); color: #fff; font-size: 16px; line-height: 1.35; }
+.motion { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; }
+.cau { display: block; }
+.motion legend { float: left; margin-right: 8px; padding: 0; }
+.motion[data-wait] { visibility: hidden; }
+.motion label { position: relative; }
+.motion input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.motion span { display: block; padding: 3px 9px 4px; border-radius: 3px; }
+.motion input:checked + span { background: #fff; color: var(--than); }
+.motion input:focus-visible + span { outline: 2px solid var(--vang); outline-offset: 1px; }
+
+/* ---------- Nút bấm: như một miếng vải may đè, có đường chỉ quanh mép ---------- */
+.nut { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 10px 26px 12px; border: 0; border-radius: 3px; background: var(--lua); color: #fff; font-weight: 700; font-size: 19px; line-height: 1.2; text-align: center; text-decoration: none; cursor: pointer; transition: background .15s; }
+.nut::after { content: ""; position: absolute; inset: 4px; border: 1.5px dashed currentColor; border-radius: 2px; opacity: .55; }
+.nut:hover { background: #a31a37; }
+.nut.phu { background: var(--than); }
+.nut.phu:hover { background: #3a4048; }
+.nut:active { transform: translateY(1px); }
+
+/* ---------- Áo: màu vải, hoa văn, bóng ---------- */
+.ao { display: block; overflow: visible; }
+.vai { fill: var(--vai); }
+.van { fill: var(--van, none); }
+.van.ngh-trai { fill: var(--van-trai, var(--van, none)); }
+.van.ngh-phai { fill: var(--van-phai, var(--van, none)); }
+.van.ve-trai { fill: var(--van-ve-trai, var(--van, none)); }
+.van.ve-phai { fill: var(--van-ve-phai, var(--van, none)); }
+.toi { fill: #000; opacity: .34; }
+.toi.dam { opacity: .3; }
+.sang { fill: #fff; opacity: .24; }
+.sang.nhe { opacity: .12; }
+.net, .ly, .nep, .vien, .tui-nguc, .khuy { fill: none; stroke: #000; stroke-opacity: .45; stroke-width: .3; stroke-linecap: round; }
+.ly { stroke-opacity: .3; }
+.nep { stroke-opacity: .25; stroke-width: .4; }
+.vien { stroke: var(--vai); stroke-opacity: 1; stroke-width: .9; }
+.khuy { stroke-width: .35; }
+.lua { fill: #f4f5f6; stroke: #b3babf; stroke-width: .25; }
+.nut-bam circle { fill: #fff; opacity: .75; }
+.trong-co { fill: #000; opacity: .5; }
+.da, .than { fill: #eceff1; }
+.go { fill: #4b3a30; }
+.so-mi { fill: #fbfcfc; stroke: #aab1b7; stroke-width: .25; }
+.ca-vat { fill: #a3122a; }
+.giay { fill: #17181a; }
+.nut-ao circle { fill: #111; stroke: #fff; stroke-opacity: .35; stroke-width: .2; }
+.khan { fill: #fff; }
+.phi { fill: #141518; }
+.phi-sang { fill: #fff; opacity: .22; }
+.bong-dat { fill: #000; opacity: .2; }
+
+/* ---------- Màn đầu ---------- */
+.chao { padding-block: 0 64px; overflow: clip; overflow-clip-margin: 20px; }
+.chao .hop { display: grid; grid-template-columns: 1fr minmax(0, clamp(420px, 40vw, 560px)) 1fr; column-gap: clamp(20px, 3vw, 56px); }
+.mn { align-self: end; display: flex; gap: 8px 40px; padding-bottom: 22px; font-size: 21px; }
+.mn-trai { justify-content: flex-end; }
+.mn a { white-space: nowrap; padding: 8px 2px; text-decoration-color: #0000; }
+.mn a:hover { text-decoration-color: currentColor; }
+.nhan { position: relative; justify-self: center; width: min(100%, 420px); padding: 22px 34px 20px; background: linear-gradient(#0000 50%, #0000000a 0) 0 0 / 100% 4px, #fff; border-top: 3px solid var(--lua); border-bottom: 3px solid var(--lua); box-shadow: 0 2px 0 #fff, 0 -2px 0 #fff, 0 5px 0 var(--lua), 0 -5px 0 var(--lua), 0 14px 18px -10px #0007; margin-top: 30px; text-align: center; color: var(--lua); }
+.nhan::before, .nhan::after { content: ""; position: absolute; top: 9px; bottom: 9px; width: 0; border-left: 3px dashed var(--do); }
+.nhan::before { left: 9px; }
+.nhan::after { right: 9px; }
+.ten { display: block; width: 100%; fill: currentColor; overflow: visible; }
+.nhan p { font-weight: 700; font-size: 20px; line-height: 1.2; margin-top: 12px; }
+.loi-chao { grid-row: 2; grid-column: 2; padding-top: clamp(28px, 5vh, 60px); text-align: center; font-size: 21px; }
+h1 { font-size: clamp(33px, 4.5vw, 62px); line-height: 1.12; letter-spacing: -.012em; }
+.loi-chao > p { margin-top: 20px; text-wrap: balance; }
+.gia-chao { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 26px; font-size: 22px; }
+.gia-chao b { font-size: 1.16em; color: var(--lua); }
+.loi-chao > .nho { margin-top: 2px; font-size: 18px; color: var(--mo); }
+.hai-nut { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.chao-ao { grid-row: 2; width: 100%; height: clamp(560px, 82vh, 860px); margin-top: -34px; }
+.a-dai { grid-column: 1; }
+.a-vest { grid-column: 3; }
+.cuon-chi { display: block; width: 74px; margin: 38px auto 0; }
+.than-chi { fill: #c8102e; }
+.vong-chi { fill: none; stroke: #7d0a1d; stroke-width: 1; }
+.sang-go { fill: #6b5446; }
+
+/* ---------- Bàn trải rập ---------- */
+.lam { display: grid; grid-template-columns: minmax(0, 1fr) 392px; gap: clamp(28px, 3vw, 52px); align-items: start; }
+.ban { display: flex; gap: calc(3 / var(--tong) * 100%); }
+.cot { width: calc(var(--w) / var(--tong) * 100%); display: flex; flex-wrap: wrap; align-content: flex-start; justify-content: space-between; row-gap: 26px; }
+.manh { position: relative; width: calc(var(--mw) / var(--w) * 100% - .02px); }
+.manh > svg { display: block; width: 100%; overflow: visible; }
+.phan { fill: none; stroke: #fff; stroke-opacity: .8; stroke-width: 2.2px; stroke-dasharray: 17px 3px 9px 2px; vector-effect: non-scaling-stroke; }
+.manh .giay { fill: var(--giay); filter: drop-shadow(0 .5px .5px #0008); stroke: #8d969d; stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.ke { fill: none; stroke: #7d93a8; stroke-width: 1px; stroke-dasharray: 6px 4px; vector-effect: non-scaling-stroke; }
+.ke.ly { stroke: #3f4a55; stroke-dasharray: none; }
+.ke.soi { stroke: #a9b3bb; stroke-dasharray: 14px 4px 3px 4px; }
+.cham-nut { fill: none; stroke: #3f4a55; stroke-width: 1.2px; vector-effect: non-scaling-stroke; }
+.gut path { fill: none; stroke: #6f7a83; stroke-width: 1.6px; vector-effect: non-scaling-stroke; }
+.gut circle { fill: var(--vang); stroke: #0005; stroke-width: .12; }
+.thuoc { visibility: hidden; }
+.thuoc[data-dang] { visibility: visible; }
+.day, .vien-day, .vach-day, .kem, .khuat { fill: none; vector-effect: non-scaling-stroke; }
+.day { stroke: var(--vang); stroke-width: 9px; }
+.vien-day { stroke: #4a3b00; stroke-width: 11.5px; }
+.vach-day { stroke: #2b2300; stroke-width: 9px; stroke-dasharray: 1.3px 6.2px; }
+.kem { stroke: var(--vang); stroke-width: 2px; stroke-dasharray: 5px 4px; }
+.khuat { stroke: #8a7414; stroke-width: 2px; stroke-dasharray: 4px 4px; }
+.ten-manh { position: absolute; left: var(--tx); top: var(--ty); transform: translate(-50%, -50%); font-weight: 700; font-size: 19px; line-height: 1.15; color: var(--muc); text-align: center; white-space: nowrap; pointer-events: none; }
+.ten-manh span { display: block; font-weight: 400; font-size: 16px; color: var(--mo); }
+.ten-manh.doc { transform: translate(-50%, -50%) rotate(-90deg); }
+.ten-manh.doc span { display: inline; }
+/* Miếng nhỏ quá thì tên nằm dưới miếng, viết thẳng trên vải */
+.ten-manh.duoi { position: static; transform: none; margin-top: 6px; color: #fff; }
+.ten-manh.duoi span { display: inline; color: #fff; }
+.m-co .duoi { margin-top: 9px; text-align: left; }
+.cham { position: absolute; z-index: 3; width: 30px; height: 30px; margin: -15px 0 0 -15px; display: grid; place-items: center; border-radius: 50%; background: var(--than); color: #fff; border: 2px solid #fff; font-size: 16px; font-weight: 700; line-height: 1; text-decoration: none; box-shadow: 0 1px 3px #0008; transition: scale .15s; }
+[data-motion="some"] .cham, [data-motion="full"] .cham { transition: scale .15s, left .38s, top .38s; }
+.cham::after { content: ""; position: absolute; inset: -9px; border-radius: 50%; }
+.cham:hover { scale: 1.12; }
+.cham[data-dang] { background: var(--vang); color: #1d1a00; border-color: #1d1a00; scale: 1.18; }
+.cham:focus-visible { outline: 3px solid #0a4fd0; outline-offset: 2px; }
+/* Chỗ khách đã biết số thì được khâu chữ X */
+.cham[data-biet] { color: #0000; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M7 7L19 19M19 7L7 19' stroke='%237d0a1d' stroke-width='5.4' stroke-linecap='round'/%3E%3Cpath d='M7 7L19 19M19 7L7 19' stroke='%23dc1a38' stroke-width='3.6' stroke-linecap='round'/%3E%3C/svg%3E") center / 26px; border-color: var(--do); }
+.cham[data-biet][data-dang] { background-color: var(--vang); border-color: #1d1a00; }
+.theo { margin-top: 26px; font-size: 18px; max-width: 62ch; }
+
+/* ---------- Phiếu đo ---------- */
+.phieu { position: sticky; top: 20px; z-index: 4; display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 0 20px; padding: 14px 22px 22px; background: var(--giay); color: var(--muc); border-radius: 2px; box-shadow: 0 12px 26px -12px #000b; outline: 1px solid #b9c0c6; outline-offset: -7px; }
+.phieu-dau { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 4px 0 8px; margin-bottom: 14px; border-bottom: 3px double #7f8890; font-size: 17px; }
+.phieu-dau div { display: flex; gap: 6px; }
+.phieu-dau button { width: 44px; height: 40px; border: 1px solid #7f8890; border-radius: 3px; background: #fff; font-size: 28px; line-height: .8; padding-bottom: 6px; cursor: pointer; }
+.phieu-dau button:hover { background: #e9ecee; }
+.phieu :focus-visible { outline-color: #0a4fd0; }
+.nguoi { width: 100%; align-self: start; overflow: visible; }
+.nguoi .than { fill: #dfe4e7; stroke: #98a2aa; stroke-width: .35; }
+.nguoi .nach { fill: #aab4bc; }
+.nguoi .ke { stroke: #aab4bc; }
+.nguoi .day { stroke-width: 6px; }
+.nguoi .vien-day { stroke-width: 8px; }
+.nguoi .vach-day { stroke-width: 6px; stroke-dasharray: 1px 4px; }
+.nguoi.sau .tay-gia { transform: scaleX(-1); }
+.nguoi.sau .ke, .nguoi.sau .nach { opacity: .35; }
+.cac-cho li { font-size: 18px; line-height: 1.42; }
+.cac-cho h3 { font-size: 27px; margin-bottom: 8px; }
+.so-thu { display: none; }
+.cac-cho b { display: block; }
+.cac-cho p + p { margin-top: 8px; }
+.js .cac-cho li:not([data-dang]) { display: none; }
+.biet { margin-top: 14px; padding-top: 12px; border-top: 1px solid #b9c0c6; }
+.biet label { display: flex; align-items: center; gap: 9px; min-height: 32px; cursor: pointer; font-weight: 700; }
+input[type="checkbox"] { flex: none; appearance: none; width: 26px; height: 26px; border: 2px solid var(--muc); border-radius: 3px; background: #fff; cursor: pointer; }
+input[type="checkbox"]:checked { background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M5 5L17 17M17 5L5 17' stroke='%23c8102e' stroke-width='3.6' stroke-linecap='round'/%3E%3C/svg%3E") center / 22px; }
+.o-so { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.o-so input { width: 92px; min-height: 44px; padding: 4px 10px; border: 1px solid #5d666e; border-radius: 3px; background: #fff; font-size: 20px; }
+.biet .nhac { margin-top: 6px; font-size: 17px; color: var(--mo); min-height: 1.4em; }
+.biet .nhac.sai, .loi { color: #a30d25; }
+html:not(.js) .cham { display: none; }
+html:not(.js) .lam { display: block; }
+html:not(.js) .phieu { position: static; display: block; margin-top: 40px; padding: 30px; }
+html:not(.js) .nguoi { display: none; }
+html:not(.js) .cac-cho { columns: 300px; column-gap: 40px; }
+html:not(.js) .cac-cho li { break-inside: avoid; padding-bottom: 24px; }
+html:not(.js) .so-thu { display: inline; margin-right: 10px; color: var(--do); }
+
+/* ---------- Chọn vải, chọn cổ ---------- */
+.doi { display: flex; justify-content: center; margin-bottom: 40px; }
+.doi button { min-width: 150px; min-height: 52px; padding: 8px 24px 10px; border: 2px solid var(--muc); background: #0000; font: 600 22px/1.2 var(--to); cursor: pointer; }
+.doi button + button { border-left: 0; }
+.doi button[aria-pressed="true"] { background: var(--muc); color: #fff; }
+.gian { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, .86fr) minmax(0, 1fr); gap: clamp(24px, 3.4vw, 60px); align-items: start; }
+.js .gian:not([data-dang]) { display: none; }
+html:not(.js) .gian + .gian { margin-top: 80px; }
+.gian legend { font-weight: 700; font-size: 24px; line-height: 1.2; padding: 0 0 12px; }
+.vai-hang { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; padding: 14px 0 18px; border-top: 1px solid #7f8890; }
+.vai-hang h3 { font: 700 21px/1.25 "Chu", sans-serif; }
+.gia { font-weight: 700; font-size: 20px; }
+.ke-vai { grid-column: 1 / -1; font-size: 18px; line-height: 1.4; }
+.cac-mau { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.mau-vai { position: relative; width: 78px; cursor: pointer; }
+.mau-vai svg { display: block; width: 100%; filter: drop-shadow(0 2px 2px #0005); transition: translate .15s; }
+.mau-vai input, .co-hang input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.mau-vai:hover svg { translate: 0 -2px; }
+.mau-vai input:checked + svg { outline: 3px solid var(--muc); outline-offset: 3px; }
+.mau-vai input:focus-visible + svg { outline: 3px solid #0a4fd0; outline-offset: 3px; }
+.dung { position: sticky; top: 24px; text-align: center; }
+.dung .ao { width: 100%; max-height: min(82vh, 780px); }
+.ten-vai { margin-top: 10px; font-weight: 700; font-size: 21px; line-height: 1.3; }
+.co-hang { position: relative; display: grid; grid-template-columns: 92px 1fr; gap: 16px; align-items: center; padding: 10px 0; border-top: 1px solid #7f8890; cursor: pointer; }
+.co-hang .ao { width: 92px; height: 80px; overflow: hidden; background: #f3f5f6; border-radius: 2px; }
+.co-hang > span { font-size: 18px; line-height: 1.35; }
+.co-hang b { font-size: 20px; }
+.co-hang i { font-style: normal; font-weight: 700; margin-left: 8px; color: var(--lua); }
+.co-hang span span { display: block; }
+.co-hang input:checked + .ao { outline: 3px solid var(--muc); outline-offset: 2px; }
+.co-hang input:focus-visible + .ao { outline: 3px solid #0a4fd0; outline-offset: 2px; }
+.them { display: flex; align-items: center; gap: 12px; padding: 14px 0; border-top: 1px solid #7f8890; cursor: pointer; font-weight: 700; }
+.tinh { margin-top: 22px; padding: 20px 24px 24px; background: var(--giay); box-shadow: 0 10px 20px -12px #0009; outline: 1px solid #b9c0c6; outline-offset: -6px; }
+.tinh dl div { display: flex; justify-content: space-between; gap: 16px; padding: 3px 0; }
+.tinh dd { white-space: nowrap; }
+.tinh .tong { margin-top: 8px; padding-top: 8px; border-top: 3px double #7f8890; font-weight: 700; font-size: 24px; }
+.tinh .nut { width: 100%; margin-top: 14px; }
+
+/* ---------- Thước lịch ---------- */
+.lich { padding-top: 0; overflow: clip; }
+.do-lich { display: flex; flex-direction: column; }
+.thuoc-day { order: 1; display: block; width: 100%; overflow: visible; filter: drop-shadow(0 5px 5px #0004); }
+.day-nen { fill: var(--vang); }
+.thuoc-day path { stroke: #2b2300; stroke-width: 2; }
+.thuoc-day text { font: 700 27px "Chu", sans-serif; fill: #2b2300; text-anchor: middle; }
+.c-veston { order: 2; }
+.chang { position: relative; padding-left: calc(15 / 1430 * 100%); padding-right: calc(15 / 1430 * 100%); }
+.chang h3 { position: absolute; right: 0; font-size: 34px; }
+.c-ao_dai h3 { bottom: 26px; }
+.c-veston h3 { top: 26px; }
+.chang ol { display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); }
+.chang li { grid-column: calc(var(--tu) + 1) / span var(--dai); position: relative; padding-left: 14px; font-size: 17px; line-height: 1.35; max-width: 300px; }
+.chang li::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 2px solid var(--muc); }
+.chang .cao { grid-row: 1; }
+.chang .thap { grid-row: 2; }
+.chang h4 { font: 700 22px/1.25 "Chu", sans-serif; }
+.chang .ngay { color: var(--lua); font-weight: 700; }
+.c-ao_dai .cao { padding-bottom: 18px; }
+.c-ao_dai .cao::before { bottom: -130px; }
+.c-ao_dai .thap { padding-bottom: 22px; min-height: 130px; }
+.c-veston .cao { grid-row: 2; padding-top: 18px; }
+.c-veston .cao::before { top: -130px; }
+.c-veston .thap { grid-row: 1; padding-top: 22px; min-height: 130px; }
+
+/* ---------- Hẹn đo ---------- */
+.hen-hai { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: clamp(24px, 3.4vw, 52px); max-width: 1120px; margin: 0 auto; }
+.don, .to-tin { background: var(--giay); color: var(--muc); padding: 30px 34px 34px; box-shadow: 0 14px 28px -14px #000c; outline: 1px solid #b9c0c6; outline-offset: -8px; }
+.hen :is(.don, .to-tin) :focus-visible { outline-color: #0a4fd0; }
+.don { display: flex; flex-wrap: wrap; gap: 20px 20px; }
+.don > * { flex: 1 1 100%; min-width: 0; }
+.don > .nua { flex: 1 1 min(200px, 100%); }
+.don legend, .don .o label { padding: 0; margin-bottom: 6px; font-weight: 700; display: block; }
+.o input, .o textarea { width: 100%; min-height: 50px; padding: 8px 14px; border: 1px solid #5d666e; border-radius: 3px; background: #fff; font-size: 20px; }
+.o textarea { display: block; resize: vertical; }
+.o ::placeholder { color: #626b73; opacity: 1; }
+.o [aria-invalid="true"] { border: 2px solid var(--do); }
+.loi { font-size: 17px; }
+.chon-mon { display: flex; flex-wrap: wrap; }
+.chon-mon legend { float: left; width: 100%; }
+.chon-mon label { position: relative; flex: 1 1 auto; cursor: pointer; }
+.chon-mon input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.chon-mon span { display: block; margin: 0 -1px -1px 0; padding: 11px 14px 13px; border: 1px solid #5d666e; background: #fff; text-align: center; line-height: 1.25; }
+.chon-mon input:checked + span { background: var(--muc); color: #fff; border-color: var(--muc); }
+.chon-mon input:focus-visible + span { outline: 3px solid #0a4fd0; outline-offset: 2px; position: relative; z-index: 1; }
+.xong:empty { display: none; }
+.xong { padding: 14px 18px; background: #fff3c4; border-left: 5px solid var(--vang); }
+.to-tin { display: flex; flex-direction: column; }
+.to-tin h3 { font-size: 28px; padding-bottom: 12px; border-bottom: 3px double #7f8890; }
+/* Giấy kẻ dòng, chữ nằm đúng trên dòng */
+[data-tin] { flex: 1; padding: 0 2px; line-height: 38px; background: repeating-linear-gradient(#0000 0 37px, #b7c2cb 37px 38px); }
+.lay { padding: 12px 0 0; font-weight: 700; }
+.lay:empty { display: none; }
+.to-tin .nut { width: 100%; margin-top: 18px; }
+
+/* ---------- Khách hay hỏi, chân trang ---------- */
+.cac-hoi { max-width: 860px; margin: 0 auto; border-bottom: 1px solid #7f8890; }
+details { border-top: 1px solid #7f8890; }
+summary { position: relative; padding: 18px 52px 18px 4px; font-weight: 700; font-size: 22px; line-height: 1.3; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+/* Khuy áo với nút áo thay cho dấu cộng trừ */
+summary::after { content: ""; position: absolute; right: 8px; top: 50%; width: 26px; height: 26px; margin-top: -13px; border-radius: 50%; border: 3px solid var(--muc); background: radial-gradient(circle at 34% 34%, var(--muc) 2px, #0000 2.6px), radial-gradient(circle at 66% 34%, var(--muc) 2px, #0000 2.6px), radial-gradient(circle at 34% 66%, var(--muc) 2px, #0000 2.6px), radial-gradient(circle at 66% 66%, var(--muc) 2px, #0000 2.6px); }
+details[open] summary::after { rotate: 45deg; background-color: var(--vang); }
+details p { padding: 0 52px 22px 4px; font-size: 20px; }
+.chan { padding: 84px 0 110px; text-align: center; }
+.chan .hop { display: grid; gap: 22px; justify-items: center; }
+.ten-chan { width: min(100%, 380px); }
+.chan-dia { font-size: 21px; }
+.chan-gia { max-width: 56ch; color: #cdd3d8; font-size: 18px; }
+
+/* ---------- 404 ---------- */
+.lac { padding: 60px 0 90px; }
+.lac .hop { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 30px 70px; }
+.lac .ao { width: 300px; max-width: 70%; }
+.lac div div { max-width: 480px; }
+.lac p { margin-top: 18px; font-size: 21px; }
+.lac .hai-nut { justify-content: flex-start; margin-top: 26px; }
+
+/* ---------- Đường chỉ ---------- */
+.bao-chi { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: clip; }
+.duong-chi { position: absolute; left: 0; top: 0; }
+.duong-chi path { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 13 7; }
+.duong-chi .b { stroke: #000; stroke-opacity: .42; stroke-width: 3.6; transform: translate(1px, 2px); }
+.duong-chi .t { stroke: var(--chi); stroke-width: 3.6; }
+.duong-chi .s { stroke: #fff; stroke-opacity: .55; stroke-width: 1; transform: translate(-.5px, -.8px); }
+.duong-chi .lien path { stroke-dasharray: none; }
+.kim { position: absolute; left: 0; top: 0; width: 78px; height: 20px; margin: -10px 0 0 -8px; transform-origin: 8px 10px; overflow: visible; filter: drop-shadow(1px 3px 1.5px #0007); }
+
+/* ---------- Mức chuyển động ---------- */
+.ta-sau { transform: skewX(var(--gio, 0deg)); transform-origin: 0 62px; }
+[data-motion="off"] *, [data-motion="off"] ::before, [data-motion="off"] ::after { transition: none !important; animation: none !important; }
+
+/* ---------- Màn hẹp ---------- */
+@media (max-width: 1100px) {
+  .lam { display: block; }
+  .mn { gap: 8px 22px; font-size: 19px; }
+  .phieu { position: sticky; top: auto; bottom: 10px; margin-top: 28px; }
+  .do-lich { flex-direction: row; gap: 40px; }
+  .thuoc-day { display: none; }
+  .chang { flex: 1; padding: 0; }
+  .chang h3, .c-veston h3 { position: static; display: block; margin-bottom: 18px; }
+  .chang ol { display: block; box-shadow: 0 5px 8px -3px #0000; }
+  .chang li, .chang .thap, .chang .cao { --n: calc(var(--toi) - var(--tu)); max-width: none; min-height: calc(var(--n) * 38px); padding: 0 0 18px 64px; }
+  .chang li::before, .chang .cao::before, .chang .thap::before { top: 0; bottom: 0; left: 0; width: 44px; border: 0; background: linear-gradient(#2b2300 2px, #0000 0) 0 0 / 100% 100% no-repeat, linear-gradient(#2b2300 1.5px, #0000 0) 0 0 / 18px calc(100% / var(--n)) repeat-y, var(--vang); }
+  .chang li:last-child::before { border-bottom: 2px solid #2b2300; }
+}
+/* Máy tính bảng: bàn rập vẫn một hàng, phiếu nằm ngang dưới đáy */
+@media (min-width: 701px) and (max-width: 1100px) {
+  .theo { max-width: 55%; }
+  .js .phieu { grid-template-columns: 88px minmax(0, 1fr); padding: 8px 20px 16px; }
+  .js .phieu-dau { margin-bottom: 8px; padding-bottom: 6px; }
+  .js .cac-cho li[data-dang] { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; font-size: 17px; }
+  .js .cac-cho h3, .js .biet { grid-column: 1 / -1; }
+  .js .cac-cho h3 { margin-bottom: 2px; }
+  .js .cac-cho p + p { margin-top: 0; }
+  .js .biet { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 24px; margin-top: 8px; padding-top: 8px; }
+  .js .o-so, .js .biet .nhac { margin: 0; min-height: 0; }
+}
+@media (max-width: 700px) {
+  .ban { flex-wrap: wrap; column-gap: calc(3 / var(--tong-nho) * 100%); row-gap: 26px; justify-content: center; }
+  .cot { width: calc(var(--w) / var(--tong-nho) * 100% - .05px); row-gap: 22px; }
+}
+@media (max-width: 900px) {
+  body { font-size: 18px; }
+  .chao .hop { grid-template-columns: 1fr 1fr; column-gap: 20px; }
+  .nhan { grid-column: 1 / -1; grid-row: 1; width: min(100%, 290px); margin-top: 22px; padding: 12px 28px 11px; }
+  .nhan p { font-size: 17px; margin-top: 7px; }
+  .lac { padding-top: 30px; }
+  .lac .ao { max-width: 46%; }
+  .mn { grid-row: 2; padding: 14px 0 0; gap: 4px 20px; font-size: 18px; justify-content: flex-start; }
+  .mn-trai { justify-content: flex-end; }
+  .loi-chao { grid-column: 1 / -1; grid-row: 3; padding-top: 12px; font-size: 19px; }
+  .loi-chao > p { margin-top: 10px; }
+  .gia-chao { font-size: 20px; }
+  .loi-chao > .nho { font-size: 17px; margin-top: 0; }
+  .hai-nut { margin-top: 14px !important; }
+  .chao-ao { grid-row: 4; height: auto; margin-top: 22px; }
+  .a-dai { grid-column: 1; }
+  .a-vest { grid-column: 2; }
+  .cuon-chi { position: absolute; bottom: 28px; left: 50%; width: 44px; margin-left: -22px; z-index: 1; }
+  .mo p { font-size: 19px; }
+  .cau { display: inline; }
+  .gian { grid-template-columns: minmax(0, 1fr) 34%; gap: 24px 18px; }
+  .cac-vai { grid-column: 1; grid-row: 1; }
+  .ben-phai { grid-column: 1; grid-row: 2; }
+  .dung { grid-column: 2; grid-row: 1 / span 2; top: 16px; }
+  .ten-vai { font-size: 17px; }
+  .mau-vai { width: calc((100% - 27px) / 4); max-width: 78px; }
+  .cac-mau { gap: 9px; }
+  .mo { margin-bottom: 50px; }
+  .hen-hai { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 1000px) {
+  .ten-manh { font-size: 15px; }
+  .ten-manh span { font-size: 14px; }
+}
+@media (max-width: 700px) {
+  .cham { width: 28px; height: 28px; margin: -14px 0 0 -14px; font-size: 15px; }
+  .cham::after { inset: -6px; }
+  .day { stroke-width: 7px; }
+  .vien-day { stroke-width: 9px; }
+  .vach-day { stroke-width: 7px; stroke-dasharray: 1px 5px; }
+  .phieu { grid-template-columns: 82px minmax(0, 1fr); gap: 0 14px; padding: 6px 15px 14px; margin-inline: -8px; outline-offset: -5px; }
+  .phieu-dau { margin-bottom: 8px; padding-bottom: 5px; font-size: 16px; }
+  .phieu-dau button { height: 38px; }
+  .cac-cho li { font-size: 16.5px; line-height: 1.34; }
+  .cac-cho h3 { font-size: 21px; margin-bottom: 3px; }
+  .cac-cho b { display: inline; }
+  .cac-cho p + p { margin-top: 4px; }
+  .biet { margin-top: 6px; padding-top: 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; }
+  .o-so { margin-top: 0; }
+  .o-so input { width: 70px; min-height: 40px; }
+  .biet .nhac { flex-basis: 100%; margin: 2px 0 0; min-height: 0; font-size: 15.5px; line-height: 1.3; }
+  .biet .nhac:empty { display: none; }
+  .do-lich { flex-direction: column; gap: 44px; }
+  .co-hang { grid-template-columns: 66px minmax(0, 1fr); gap: 12px; }
+  .co-hang .ao { width: 66px; height: 60px; }
+  .co-hang i { display: block; margin: 0; }
+  .doi button { min-width: 0; flex: 1; }
+  .tinh { padding: 16px 16px 20px; }
+  .tinh dl div { flex-wrap: wrap; gap: 0 12px; }
+  .don, .to-tin { padding: 24px 20px 26px; }
+}
+@media (max-width: 1100px) and (max-height: 640px) { .phieu { position: static; } }
+@media (max-width: 345px) {
+  .ten-manh { font-size: 13px; line-height: 1.05; }
+  .ten-manh span { font-size: 12px; }
+}
+@media (max-width: 300px) {
+  .mn { flex-direction: column; align-items: center; }
+  .phieu { display: block; }
+  .nguoi { display: none; }
+  .gian { display: block; }
+  .dung { display: none; }
+  .vai-hang { grid-template-columns: 1fr; }
+  .don, .to-tin { padding: 18px 12px; }
+  .o input, .o textarea { padding-inline: 6px; min-width: 0; font-size: 16px; }
+  .nut { padding-inline: 10px; }
+  .chon-mon label { flex-basis: 100%; }
+}
+@media print { .duong-chi, .kim, .motion { display: none; } }

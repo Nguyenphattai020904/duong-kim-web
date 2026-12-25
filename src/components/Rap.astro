@@ -1,0 +1,69 @@
+---
+// Bàn trải rập và phiếu đo. Tắt JavaScript thì phiếu là danh sách đủ mọi chỗ đo.
+import { COT, banVe, ruotManh } from "../rap/ban-ve.mjs";
+import { MAC_DINH, SO_DO } from "../so-do.mjs";
+import { MA_NO_CANH } from "../ve/ma-no-canh.mjs";
+
+interface Props { mon: "ao_dai" | "veston"; ma: string; tieuDe: string; loi: string; dau: string; nen: string }
+const { mon, ma, tieuDe, loi, dau, nen } = Astro.props;
+const bv = banVe(mon, MAC_DINH[mon]);
+const ds = SO_DO[mon];
+const m = MA_NO_CANH[mon];
+const cua = (id: string) => ds.map((s, i) => ({ ...s, so: i + 1 })).filter((s) => s.manh === id);
+---
+
+<section class:list={["rap", nen]} id={ma} data-khau="rap" data-rap={mon}>
+  <div class="hop">
+    <div class="mo">
+      <h2>{tieuDe}</h2>
+      <p>{loi}</p>
+    </div>
+    <div class="lam">
+      <div class="trai">
+        <div class="ban" id={`ban-${mon}`}>
+          {COT[mon].map((c, i) => (
+            <div class={`cot cot-${i}`}>
+              {c.map((id) => (
+                <div class={`manh m-${id}`} data-manh={id}>
+                  <svg viewBox={bv.manh[id].vb.map((v) => v.toFixed(2)).join(" ")} aria-hidden="true" focusable="false" set:html={ruotManh(bv, id).replace(`data-thuoc="${dau}"`, `data-thuoc="${dau}" data-dang`)} />
+                  <p class:list={["ten-manh", bv.manh[id].kieu]}>{bv.manh[id].ten} <span>{bv.manh[id].soCat}</span></p>
+                  {cua(id).map((s) => <a class="cham" id={`cham-${mon}-${s.id}`} href={`#do-${mon}-${s.id}`} data-cho={s.id} data-dang={s.id === dau ? "" : undefined} aria-label={`${s.so}. ${s.ten}, trên ${bv.manh[id].ten.toLowerCase()}`}>{s.so}</a>)}
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+        <p class="theo co-js" data-theo>Rập đang vẽ theo cỡ mẫu. Ghi số của bạn vào phiếu thì rập vẽ lại theo bạn.</p>
+      </div>
+      <div class="phieu" role="group" aria-label={`Phiếu đo ${mon === "ao_dai" ? "áo dài" : "veston"}`}>
+        <div class="phieu-dau co-js">
+          <p data-dem aria-live="polite">Bạn đã biết 0 trên {ds.length} số</p>
+          <div><button type="button" data-lui aria-label="Chỗ đo trước">&#8249;</button><button type="button" data-toi aria-label="Chỗ đo kế">&#8250;</button></div>
+        </div>
+        <svg class:list={["nguoi", ds.find((s) => s.id === dau)!.nhin]} viewBox={`-34 16 68 ${m.dat - 13}`} aria-hidden="true" focusable="false">
+          <ellipse class="bong-dat" cx="0" cy={m.dat} rx="22" ry="2.2" />
+          <path class="go" d={`M-1 90H1V${m.dat - 5}C2 ${m.dat - 3.4} 6 ${m.dat - 2.4} 12 ${m.dat - 0.6}V${m.dat + 0.6}H-12V${m.dat - 0.6}C-6 ${m.dat - 2.4}-2 ${m.dat - 3.4}-1 ${m.dat - 5}Z`} />
+          <path class="than" d={m.than} /><path class="go" d={m.nap} />
+          {m.chi.map((d) => <path class="ke" d={d} />)}
+          <g class="tay-gia"><path class="than" d={m.tay} /></g>
+          <path class="nach" d={m.nach} />
+          {ds.map((s) => { const t = m.thuoc[s.id]; return <g class="thuoc" data-nguoi={s.id} data-dang={s.id === dau ? "" : undefined}>{t.sau && <path class="khuat" d={t.sau} />}{t.them && <path class="khuat" d={t.them} />}<path class="vien-day" d={t.truoc} /><path class="day" d={t.truoc} /><path class="vach-day" d={t.truoc} /></g>; })}
+        </svg>
+        <ol class="cac-cho" aria-live="polite">
+          {ds.map((s, i) => (
+            <li id={`do-${mon}-${s.id}`} data-do={s.id} data-dang={s.id === dau ? "" : undefined}>
+              <h3><span class="so-thu">{i + 1}</span>{s.ten}</h3>
+              <p><b>Thợ đo</b> {s.do}</p>
+              <p><b>Để làm gì</b> {s.viSao}</p>
+              <div class="biet co-js">
+                <label><input type="checkbox" data-biet={s.id} /> Mình biết số này</label>
+                <span class="o-so"><input type="text" inputmode="decimal" maxlength="10" autocomplete="off" data-so={s.id} aria-label={`${s.ten}, bao nhiêu phân`} aria-describedby={`loi-${mon}-${s.id}`} /> phân</span>
+                <p class="nhac" id={`loi-${mon}-${s.id}`} data-loi={s.id}></p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>

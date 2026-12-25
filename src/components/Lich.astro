@@ -1,0 +1,35 @@
+---
+// Thước dây: mỗi phân là một ngày. Áo dài nằm mép trên, veston nằm mép dưới.
+import { LICH, MON } from "../tiem.mjs";
+const khoang = (t: { tu: number; toi: number }) => (t.tu === 0 ? (t.toi === 1 ? "Ngày tới đo" : `Từ hôm đo tới ngày ${t.toi}`) : t.toi - t.tu === 1 ? `Ngày ${t.toi}` : `Ngày ${t.tu + 1} tới ${t.toi}`);
+---
+
+<section class="lich nen-ni" id="lich">
+  <div class="hop">
+    <div class="mo">
+      <h2>Từ hôm đo tới hôm lấy áo</h2>
+      <p>Trên thước này mỗi phân là một ngày. Áo dài {MON.ao_dai.ngay} ngày. Veston {MON.veston.ngay} ngày, vì ở giữa còn một lần mặc thử áo lược.</p>
+    </div>
+    <div class="do-lich">
+      {Object.entries(LICH).map(([mon, ds]) => (
+        <div class={`chang c-${mon}`}>
+          <h3>{MON[mon].ten}</h3>
+          <ol>
+            {ds.map((t, i) => (
+              <li class:list={[`tu-${t.tu}`, `toi-${t.toi}`, `dai-${(ds[i % 2 ? i + 1 : i + 2]?.tu ?? 14) - t.tu}`, i % 2 ? "thap" : "cao"]}>
+                <p class="ngay">{khoang(t)}</p>
+                <h4>{t.ten}</h4>
+                <p>{t.ke}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      ))}
+      <svg class="thuoc-day" viewBox="0 0 1430 64" aria-hidden="true" focusable="false">
+        <rect class="day-nen" x="-3000" width="8000" height="64" />
+        {Array.from({ length: 121 }, (_, i) => i - 30).map((i) => <path d={`M${i * 25 + 15} 0v${i % 4 === 0 ? 20 : i % 2 === 0 ? 13 : 8}m0 ${64 - 2 * (i % 4 === 0 ? 20 : i % 2 === 0 ? 13 : 8)}v${i % 4 === 0 ? 20 : i % 2 === 0 ? 13 : 8}`} />)}
+        {Array.from({ length: 15 }, (_, i) => <text x={i * 100 + 15 + (i === 0 ? 9 : 0)} y="42">{i}</text>)}
+      </svg>
+    </div>
+  </div>
+</section>

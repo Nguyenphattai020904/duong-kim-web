@@ -1,0 +1,40 @@
+---
+import { DAU } from "../chon.mjs";
+import { MON, TIEM } from "../tiem.mjs";
+import { so, thuong, tinNhan } from "../tin-nhan.mjs";
+const mau = tinNhan({ mon: ["ao_dai"], chon: DAU, biet: { ao_dai: {}, veston: {} }, ngay: "", buoi: "buổi sáng", ten: "", dt: "", dan: "", nay: new Date() });
+---
+
+<section class="hen nen-lua" id="hen" data-khau="ngang">
+  <div class="hop">
+    <div class="mo">
+      <h2>Hẹn ngày tới đo</h2>
+      <p>Số bạn đã đánh dấu, vải và kiểu cổ bạn vừa chọn đều nằm sẵn trong tin nhắn. Muốn nhanh thì gọi <a href={`tel:${TIEM.sdt}`}>{so(TIEM.sdt)}</a>, {thuong(TIEM.gio)}.</p>
+    </div>
+    <div class="hen-hai co-js">
+      <form class="don" novalidate>
+        <fieldset class="chon-mon">
+          <legend>Bạn may gì?</legend>
+          {[...Object.entries(MON).map(([k, m]) => [k, m.ten]), ["ca_hai", "Cả hai"]].map(([k, t], i) => <label><input type="radio" name="mon" value={k} checked={i === 0} /><span>{t}</span></label>)}
+        </fieldset>
+        <div class="o"><label for="ngay">Ngày tới đo</label><input id="ngay" name="ngay" type="date" required aria-describedby="loi-ngay" /><p class="loi" id="loi-ngay"></p></div>
+        <fieldset class="chon-mon">
+          <legend>Lúc nào tiện?</legend>
+          {["buổi sáng", "buổi chiều", "sau 5 giờ chiều"].map((t, i) => <label><input type="radio" name="buoi" value={t} checked={i === 0} /><span>{t[0].toUpperCase() + t.slice(1)}</span></label>)}
+        </fieldset>
+        <div class="o nua"><label for="ten">Tên bạn</label><input id="ten" name="ten" type="text" autocomplete="off" maxlength="40" required aria-describedby="loi-ten" /><p class="loi" id="loi-ten"></p></div>
+        <div class="o nua"><label for="dt">Số điện thoại</label><input id="dt" name="dt" type="tel" inputmode="tel" autocomplete="off" maxlength="16" required aria-describedby="loi-dt" /><p class="loi" id="loi-dt"></p></div>
+        <div class="o"><label for="dan">Dặn thêm (không bắt buộc)</label><textarea id="dan" name="dan" rows="2" maxlength="200" placeholder="Thí dụ: mặc đám cưới ngày 20, mang guốc 7 phân"></textarea></div>
+        <button class="nut" type="submit">Gửi hẹn qua Zalo</button>
+        <p class="xong" role="status" data-xong></p>
+      </form>
+      <div class="to-tin">
+        <h3>Tin nhắn sẽ gửi</h3>
+        <div data-tin tabindex="0" role="region" aria-label="Nội dung tin nhắn hẹn">{mau.map((d) => <p>{d}</p>)}</div>
+        <p class="lay" data-lay></p>
+        <button class="nut phu" type="button" data-chep>Chép tin nhắn</button>
+      </div>
+    </div>
+    <p class="khong-js">Phần soạn tin nhắn cần JavaScript. Bạn gọi <a href={`tel:${TIEM.sdt}`}>{so(TIEM.sdt)}</a> để hẹn cũng được, thợ ghi lại trong 2 phút.</p>
+  </div>
+</section>

@@ -1,0 +1,76 @@
+---
+import Hinh from "./Hinh.astro";
+import { MON } from "../tiem.mjs";
+import { tien, thuong, tinhTien } from "../tin-nhan.mjs";
+import { DAU } from "../chon.mjs";
+
+// Mẩu vải cắt kéo răng cưa: 13 x 10, mỗi răng nửa phân
+const rangCua = (() => {
+  const w = 13, h = 10, a = 0.42;
+  let d = `M${a} ${a}`;
+  for (let x = a; x < w - a - 0.01; x += (w - 2 * a) / 24) d += `L${(x + (w - 2 * a) / 48).toFixed(2)} 0L${(x + (w - 2 * a) / 24).toFixed(2)} ${a}`;
+  for (let y = a; y < h - a - 0.01; y += (h - 2 * a) / 18) d += `L${w} ${(y + (h - 2 * a) / 36).toFixed(2)}L${w - a} ${(y + (h - 2 * a) / 18).toFixed(2)}`;
+  for (let x = w - a; x > a + 0.01; x -= (w - 2 * a) / 24) d += `L${(x - (w - 2 * a) / 48).toFixed(2)} ${h}L${(x - (w - 2 * a) / 24).toFixed(2)} ${h - a}`;
+  for (let y = h - a; y > a + 0.01; y -= (h - 2 * a) / 18) d += `L0 ${(y - (h - 2 * a) / 36).toFixed(2)}L${a} ${(y - (h - 2 * a) / 18).toFixed(2)}`;
+  return d + "Z";
+})();
+---
+
+<section class="chon nen-ni" id="vai" data-khau="ngang">
+  <div class="hop">
+    <div class="mo">
+      <h2>Chọn vải, chọn cổ</h2>
+      <p>Giá ghi trên từng dòng, cộng ra bao nhiêu thấy liền. Vải ngoài đời có thể lệch màu chút đỉnh so với màn hình, bữa tới đo coi lại rồi hãy cắt.</p>
+    </div>
+    <div class="doi co-js" role="group" aria-label="Xem món nào">
+      {Object.entries(MON).map(([mon, m], i) => <button type="button" data-xem={mon} aria-pressed={i === 0 ? "true" : "false"}>{m.ten}</button>)}
+    </div>
+    {Object.entries(MON).map(([mon, m], i) => {
+      const c = DAU[mon], v0 = m.vai.find((v) => v.id === c.vai)!;
+      const lop = `v-${v0.van} ${mon}-${c.vai}-${c.mau} ${mon}-co-${c.co}`;
+      return (
+        <div class="gian" data-gian={mon} data-dang={i === 0 ? "" : undefined}>
+          <fieldset class="cac-vai">
+            <legend>Vải {thuong(m.ten)}, tính theo {m.goiVai}</legend>
+            {m.vai.map((v) => (
+              <div class="vai-hang">
+                <h3>{v.ten}</h3>
+                <p class="gia">{v.gia ? tien(v.gia) : "0đ"}</p>
+                <p class="ke-vai">{v.ke}</p>
+                <div class="cac-mau">
+                  {v.mau.map((mau) => (
+                    <label class="mau-vai" title={mau.ten}>
+                      <input type="radio" name={`vai-${mon}`} value={`${v.id}/${mau.id}`} checked={v.id === c.vai && mau.id === c.mau} aria-label={`${v.ten}, ${mau.ten}`} />
+                      <svg class={`v-${v.van} ${mon}-${v.id}-${mau.id}`} viewBox="0 0 13 10" aria-hidden="true"><path class="vai" d={rangCua} /><path class="van" d={rangCua} /></svg>
+                    </label>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </fieldset>
+          <div class="dung">
+            <Hinh mon={mon as "ao_dai"} lop={lop} data-hinh={mon} />
+            <p class="ten-vai co-js" data-ten-vai={mon} aria-live="polite">{v0.ten} {v0.mau.find((x) => x.id === c.mau)!.ten}</p>
+          </div>
+          <div class="ben-phai">
+            <fieldset class="cac-co">
+              <legend>{mon === "ao_dai" ? "Kiểu cổ" : "Kiểu ve"}</legend>
+              {m.co.map((k) => (
+                <label class="co-hang">
+                  <input type="radio" name={`co-${mon}`} value={k.id} checked={k.id === c.co} />
+                  <Hinh mon={mon as "ao_dai"} lop={`v-${v0.van} ${mon}-${c.vai}-${c.mau} ${mon}-co-${k.id}`} co data-hinh-co={mon} />
+                  <span><b>{k.ten}</b>{k.gia ? <i>thêm {tien(k.gia)}</i> : null}<span>{k.ke}</span></span>
+                </label>
+              ))}
+              {m.them && <label class="them"><input type="checkbox" name={`quan-${mon}`} /> {m.them.ten}, thêm {tien(m.them.gia)}</label>}
+            </fieldset>
+            <div class="tinh">
+              <dl data-gia={mon}>{tinhTien(mon, c).dong.map(([t, g]) => <div><dt>{t}</dt><dd>{tien(g)}</dd></div>)}<div class="tong"><dt>Cộng</dt><dd>{tien(tinhTien(mon, c).tong)}</dd></div></dl>
+              <a class="nut" href="#hen" data-may={mon}>Hẹn đo bộ này</a>
+            </div>
+          </div>
+        </div>
+      );
+    })}
+  </div>
+</section>

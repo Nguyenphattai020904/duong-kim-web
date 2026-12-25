@@ -1,0 +1,53 @@
+---
+import Base from "../layouts/Base.astro";
+import ChonVai from "../components/ChonVai.astro";
+import Hen from "../components/Hen.astro";
+import Hinh from "../components/Hinh.astro";
+import Lich from "../components/Lich.astro";
+import Rap from "../components/Rap.astro";
+import Ten from "../components/Ten.astro";
+import { SO_DO } from "../so-do.mjs";
+import { HOI, TIEM } from "../tiem.mjs";
+import { so, tien, tuGia } from "../tin-nhan.mjs";
+const nA = SO_DO.ao_dai.length, nV = SO_DO.veston.length;
+---
+
+<Base title="Đường Kim, nhà may áo dài và veston ở Bến Tre" description={`Áo dài đo ${nA} chỗ, từ ${tien(tuGia("ao_dai"))}. Veston đo ${nV} chỗ, từ ${tien(tuGia("veston"))}. Xem rập, chọn vải, kiểu cổ rồi hẹn ngày tới đo.`}>
+  <main>
+    <section class="chao nen-ni" data-khau="dau">
+      <div class="hop">
+        <nav class="mn mn-trai" aria-label="Hai món may"><a href="#ao-dai">Áo dài</a><a href="#veston">Veston</a></nav>
+        <div class="nhan"><Ten /><p>May đo áo dài, veston</p></div>
+        <nav class="mn mn-phai" aria-label="Giá và hẹn"><a href="#vai">Vải và giá</a><a href="#hen">Hẹn đo</a></nav>
+        <Hinh mon="ao_dai" lop="chao-ao a-dai v-van ao_dai-lua-ruou ao_dai-co-dung" />
+        <div class="loi-chao">
+          <h1>Áo dài đo {nA} chỗ, veston đo {nV} chỗ</h1>
+          <p><span class="cau">Nhà may ở phường An Hội, Bến Tre.</span> <span class="cau">Mỗi người một bộ rập riêng, vẽ xong mới cắt vải.</span></p>
+          <p class="gia-chao"><span>Áo dài từ <b>{tien(tuGia("ao_dai"))}</b></span><span>Veston từ <b>{tien(tuGia("veston"))}</b></span></p>
+          <p class="nho">Giá đã có vải và công may.</p>
+          <p class="hai-nut"><a class="nut" href="#hen">Hẹn ngày đo</a><a class="nut phu" href={`tel:${TIEM.sdt}`}>Gọi {so(TIEM.sdt)}</a></p>
+          <svg class="cuon-chi" data-cuon viewBox="0 0 60 74" aria-hidden="true" focusable="false">
+            <ellipse cx="30" cy="70" rx="24" ry="3.4" fill="#000" opacity=".16" />
+            <path class="go" d="M7 8C7 4 53 4 53 8V13C53 16 7 16 7 13Z M7 62C7 58 53 58 53 62V67C53 71 7 71 7 67Z" />
+            <path class="than-chi" d="M12 14H48C50 26 50 48 48 61H12C10 48 10 26 12 14Z" />
+            <path class="vong-chi" d={Array.from({ length: 12 }, (_, i) => `M11 ${16.5 + i * 3.8}C22 ${19.5 + i * 3.8} 38 ${19.5 + i * 3.8} 49 ${15.6 + i * 3.8}`).join("")} />
+            <path class="go sang-go" d="M7 8C7 5 53 5 53 8C53 11 7 11 7 8Z" />
+          </svg>
+        </div>
+        <Hinh mon="veston" lop="chao-ao a-vest v-soc veston-soc-than veston-co-k" />
+      </div>
+    </section>
+    <Rap mon="ao_dai" ma="ao-dai" nen="nen-lua" dau="cheo_nguc" tieuDe="Áo dài: 14 số đo ra 6 miếng rập" loi="Giấy là rập, vạch phấn bên ngoài là chỗ cắt, phần hở ở giữa chừa để may. Chạm vào chấm số để biết thợ đo chỗ đó ra sao và vì sao cần." />
+    <Rap mon="veston" ma="veston" nen="nen-than soc-phan" dau="xuoi_vai" tieuDe="Veston: 12 số đo, nửa áo 6 miếng" loi="Rập chỉ vẽ nửa áo, cắt gấp đôi vải là đủ hai bên. Vai xuôi, lưng tôm, tay dài tay ngắn đều nằm trong mấy đường cong này." />
+    <ChonVai />
+    <Lich />
+    <Hen />
+    <section class="hoi nen-ni" id="hoi" data-khau="ngang">
+      <div class="hop">
+        <div class="mo"><h2>Khách hay hỏi</h2></div>
+        <div class="cac-hoi">{HOI.map(([h, d], i) => <details open={i === 0}><summary>{h}</summary><p>{d}</p></details>)}</div>
+      </div>
+    </section>
+  </main>
+  <script src="../trang.js"></script>
+</Base>

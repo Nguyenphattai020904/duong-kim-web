@@ -1,0 +1,6 @@
+---
+// Tên tiệm bằng nét vẽ (chữ Style Script), khỏi phải tải thêm một phông
+import { TEN_NET } from "../ve/ten.mjs";
+---
+
+<svg class:list={["ten", Astro.props.class]} viewBox="-6 -92 376 122" role="img" aria-label="Đường Kim">{TEN_NET.map((d) => <path d={d} />)}</svg>

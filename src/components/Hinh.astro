@@ -1,0 +1,9 @@
+---
+// Ma-nơ-canh mặc áo. lop: các lớp CSS chọn vải, màu, kiểu cổ
+import { KHUNG, KHUNG_CO, oVuong } from "../ve/hinh.mjs";
+interface Props { mon: "ao_dai" | "veston"; lop: string; co?: boolean; [k: string]: unknown }
+const { mon, lop, co, ...con } = Astro.props;
+const o = oVuong(KHUNG[mon]);
+---
+
+<svg class:list={["ao", lop]} viewBox={co ? KHUNG_CO[mon] : KHUNG[mon]} aria-hidden="true" focusable="false" {...con}><use href={`#nguoi-${mon}`} {...o} /><use href={`#ao-${mon}`} {...o} /></svg>

@@ -1,0 +1,19 @@
+---
+import Base from "../layouts/Base.astro";
+import Hinh from "../components/Hinh.astro";
+import { TIEM } from "../tiem.mjs";
+import { so } from "../tin-nhan.mjs";
+---
+
+<Base title="Không có trang này | Đường Kim" description="Trang bạn tìm không có. Quay về trang đầu của nhà may Đường Kim.">
+  <main class="lac nen-ni">
+    <div class="hop">
+      <Hinh mon="veston" lop="v-xuongca veston-xuongca-nau veston-co-nhon" />
+      <div>
+        <h1>Chỗ này chưa cắt</h1>
+        <p>Đường dẫn bạn mở không có trang nào. Có khi gõ thiếu một chữ.</p>
+        <p class="hai-nut"><a class="nut" href="/">Về trang đầu</a><a class="nut phu" href={`tel:${TIEM.sdt}`}>Gọi {so(TIEM.sdt)}</a></p>
+      </div>
+    </div>
+  </main>
+</Base>
