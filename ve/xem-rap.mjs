@@ -1,8 +1,7 @@
 // Xem rập phóng to: node ve/xem-rap.mjs <thư mục ra> [ao-dai|veston]
 import fs from "node:fs";
-import { createRequire } from "node:module";
 import { chua, khung, lat, net, path, vong, diem } from "../src/rap/hinh-hoc.mjs";
-const { chromium } = createRequire("D:/TAI/de-web/mau-3d/package.json")("playwright-core");
+import { chromium } from "playwright-core";
 const [ra, kieu = "ao-dai", px = 8, manh] = process.argv.slice(2);
 const { MAC_DINH } = await import("../src/so-do.mjs");
 const rap = kieu === "ao-dai" ? (await import("../src/rap/ao-dai.mjs")).rapAoDai(MAC_DINH.ao_dai) : (await import("../src/rap/veston.mjs")).rapVeston(MAC_DINH.veston);

@@ -11,7 +11,7 @@
 - **Bản mẫu:** thương hiệu, giá và thông tin cửa hàng là giả định, không bán hàng thật
 - **Bản quyền:** mã để xem và tham khảo. Muốn dùng lại thì hỏi tôi trước. Phông, ảnh, mẫu 3D của người khác theo giấy phép riêng của họ
 
-Lệnh nào có đường dẫn `D:/TAI/...` thì dùng công cụ trên máy của tôi, không nằm trong kho này. Chạy và build web thì không cần tới.
+**Dùng agent (Claude Code, Codex…) để sửa web này:** mở thư mục này rồi giao việc. Claude Code tự đọc `CLAUDE.md`; agent khác thì bảo nó "đọc README.md và AGENTS.md rồi làm".
 
 ---
 
@@ -31,7 +31,14 @@ node ve/chup.mjs <thư mục> 1440,390 off   # chụp cả trang để xem bằn
 node ve/xem-rap.mjs <thư mục> ao-dai 8    # chụp rập phóng to, 8 px mỗi cm
 ```
 
-Bài thử mượn `playwright-core` ở `D:/TAI/de-web/mau-3d` và Chrome có sẵn trên máy.
+Cần Google Chrome cài sẵn trên máy. `npm run kiem` chạy hết các bài kiểm.
+
+## Thiết kế theo ý nào
+
+- **Khách của trang:** người sắp may áo cưới, áo lễ, chưa biết thợ đo những gì và phải tới trước bao lâu.
+- **Điểm nhấn:** đường chỉ chạy theo tay cuộn, khâu các phần của trang và đi đúng đường ráp trên rập áo dài, veston; ghi số đo vào thì rập vẽ lại.
+- **Nhìn:** tiệm may xưa: xám xanh của nỉ, đỏ rượu của lụa, cân đối hai bên, bảng tên khâu bằng chỉ đỏ. Chữ Noto Serif Display và Alegreya Sans.
+- **Giữ nguyên khi sửa:** cổ điển là cân đối và đường viền có nghề, không phải ngả vàng giấy cũ. Rập phải đúng kiểu áo thật.
 
 ## Sửa ở đâu
 
