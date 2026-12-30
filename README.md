@@ -1,4 +1,19 @@
-# Đường Kim
+# Đường Kim, nhà may áo dài và veston
+
+**Xem demo: https://duongkim.nguyenphattai.id.vn**
+
+[![Đường Kim, nhà may áo dài và veston](public/chia-se.jpg)](https://duongkim.nguyenphattai.id.vn)
+
+Đường chỉ khâu các phần của trang theo tay cuộn, ghi số đo thì bản rập vẽ lại theo.
+
+- **Công nghệ:** Astro, CSS thuần, JavaScript, SVG, Cloudflare Workers
+- **Người làm:** Nguyễn Phát Tài, https://nguyenphattai.id.vn
+- **Bản mẫu:** thương hiệu, giá và thông tin cửa hàng là giả định, không bán hàng thật
+- **Bản quyền:** mã để xem và tham khảo. Muốn dùng lại thì hỏi tôi trước. Phông, ảnh, mẫu 3D của người khác theo giấy phép riêng của họ
+
+Lệnh nào có đường dẫn `D:/TAI/...` thì dùng công cụ trên máy của tôi, không nằm trong kho này. Chạy và build web thì không cần tới.
+
+---
 
 Landing page mẫu cho một nhà may áo dài và veston giả định ở Bến Tre. Trang tĩnh, Astro, không thư viện nào khác.
 
@@ -61,4 +76,4 @@ Noto Serif Display, Alegreya Sans, Style Script (chỉ lấy nét vẽ tên ti�
 
 ## Đưa lên mạng
 
-`wrangler.jsonc` viết sẵn cho `duongkim.nguyenphattai.id.vn`, chưa chạy lần nào. Trang đang có `noindex`.
+Đang chạy ở `duongkim.nguyenphattai.id.vn`, cấu hình trong `wrangler.jsonc`. Trang đang có `noindex`.
